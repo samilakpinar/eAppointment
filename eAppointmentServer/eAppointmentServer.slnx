@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="eAppointmentServer.Application/eAppointmentServer.Application.csproj" Id="16cb3de5-b098-4b8e-a224-4fe6fac5003f" />
   <Project Path="eAppointmentServer.Domain/eAppointmentServer.Domain.csproj" />
+  <Project Path="eAppointmentServer.Infrastructre/eAppointmentServer.Infrastructure.csproj" Id="387b491b-730f-4e6b-b0e2-5a20a76dd70e" />
 </Solution>
