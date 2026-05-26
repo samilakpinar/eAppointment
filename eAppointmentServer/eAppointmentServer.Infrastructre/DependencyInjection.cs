@@ -34,6 +34,18 @@ namespace eAppointmentServer.Infrastructre
 
             services.AddScoped<IUnitOfWork>(srv => srv.GetRequiredService<ApplicationDbContext>());
 
+            //Kaç tane repository ve servis varsa isimleri aynı olduğu sürece (IProductRepository, ProductRepository gibi )
+            //otomatik olarak dependency injectiını kendi gerçekleştirebiliyor.
+            services.Scan(action =>
+            {
+                action
+                .FromAssemblies(typeof(DependencyInjection).Assembly)
+                .AddClasses(publicOnly: false)
+                .UsingRegistrationStrategy(registrationStrategy: Scrutor.RegistrationStrategy.Skip)
+                .AsImplementedInterfaces()
+                .WithScopedLifetime();
+            });
+
             services.AddScoped<IAppointmentRepository, AppointmentRepository>();
             services.AddScoped<IDoctorRepository, DoctorRepository>();
             services.AddScoped<IPatientRepository, PatientRepository>();
