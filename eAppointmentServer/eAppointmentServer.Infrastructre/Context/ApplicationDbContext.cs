@@ -7,7 +7,15 @@ using System.Reflection;
 
 namespace eAppointmentServer.Infrastructure.Context
 {
-    internal sealed class ApplicationDbContext : IdentityDbContext<AppUser,AppRole,Guid>, IUnitOfWork
+    internal sealed class ApplicationDbContext : IdentityDbContext<
+        AppUser,
+        AppRole,
+        Guid,
+        IdentityUserClaim<Guid>, 
+        AppUserRole,
+        IdentityUserLogin<Guid>, 
+        IdentityRoleClaim<Guid>, 
+        IdentityUserToken<Guid>>, IUnitOfWork
     {
         public ApplicationDbContext(DbContextOptions options) : base(options) 
         {
@@ -24,6 +32,7 @@ namespace eAppointmentServer.Infrastructure.Context
             builder.Ignore<IdentityRoleClaim<Guid>>();
             builder.Ignore<IdentityUserLogin<Guid>>();
             builder.Ignore<IdentityUserToken<Guid>>();
+            builder.Ignore<IdentityUserPasskey<Guid>>();
 
             builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly()); //Configurationda yazılan propertylerin eklenmesi
         }
