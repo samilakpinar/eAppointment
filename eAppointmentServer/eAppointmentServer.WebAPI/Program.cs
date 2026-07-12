@@ -1,5 +1,8 @@
 using eAppointmentServer.Application;
+using eAppointmentServer.Domain.Entities;
 using eAppointmentServer.Infrastructre;
+using eAppointmentServer.WebAPI;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,5 +55,7 @@ app.UseCors("CorsPolicy");
 app.UseAuthorization();
 
 app.MapControllers();
+
+Helper.CreateUserAsync(app).Wait();
 
 app.Run();
