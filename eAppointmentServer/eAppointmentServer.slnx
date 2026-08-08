@@ -1,4 +1,6 @@
 <Solution>
-  <Project Path="eAppointmentServer.Application/eAppointmentServer.Application.csproj" Id="16cb3de5-b098-4b8e-a224-4fe6fac5003f" />
-  <Project Path="eAppointmentServer.Domain/eAppointmentServer.Domain.csproj" />
+  <Project Path="../../../../../../../../eAppointment/eAppointmentServer/eAppointmentServer.Application/eAppointmentServer.Application.csproj" Id="16cb3de5-b098-4b8e-a224-4fe6fac5003f" />
+  <Project Path="../../../../../../../../eAppointment/eAppointmentServer/eAppointmentServer.Domain/eAppointmentServer.Domain.csproj" />
+  <Project Path="../../../../../../../../eAppointment/eAppointmentServer/eAppointmentServer.Infrastructre/eAppointmentServer.Infrastructure.csproj" Id="387b491b-730f-4e6b-b0e2-5a20a76dd70e" />
+  <Project Path="../../../../../../../../eAppointment/eAppointmentServer/eAppointmentServer.WebAPI/eAppointmentServer.WebAPI.csproj" Id="53004fc1-6603-41ff-bb78-009ac51d0e8f" />
 </Solution>
