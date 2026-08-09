@@ -1,9 +1,11 @@
-import { NgModule } from '@angular/core';
+import { inject, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './components/login/login.component';
 import { LayoutsComponent } from './components/layouts/layouts.component';
 import { HomeComponent } from './components/home/home.component';
 import { NotFoundComponent } from './components/not-found/not-found.component';
+import { AuthService } from './services/auth.service';
+import { DoctorsComponent } from './components/doctors/doctors.component';
 
 const routes: Routes = [
   {
@@ -13,10 +15,15 @@ const routes: Routes = [
   {
     path: "",
     component: LayoutsComponent,
+    canActivateChild: [() => inject(AuthService).isAuthenticated()],
     children: [
       {
         path: "",
         component: HomeComponent
+      },
+      {
+        path: "doctors",
+        component: DoctorsComponent
       }
     ]
   },
