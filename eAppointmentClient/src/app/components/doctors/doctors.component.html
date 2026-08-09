@@ -36,10 +36,10 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Şamil Akpınar</td>
-                    <td>Acil</td>
+                <tr *ngFor="let doctor of doctors; let i = index">
+                    <td>{{i}}</td>
+                    <td>{{doctor.fullName}}</td>
+                    <td>{{doctor.department}}</td>
                     <td>
                         <button class="btn btn-sm btn-outline-primary me-1" title="Düzenle">
                             <i class="fa-solid fa-edit"></i>
