@@ -2,13 +2,13 @@
     <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12 col-12">
         <div class="card">
             <div class="card-header">
-                <h3>Sign In</h3>
-                <p>Please fill your information to sign in</p>
+                <h3>Giriş Yap</h3>
+                <p>Lütfen giriş yapmak için alanları doldurun</p>
             </div>
             <div class="card-body">
                 <form #loginForm="ngForm" autocomplete="off" (ngSubmit)="onSubmit(loginForm)" (ngSubmit)="signIn(loginForm)">
                     <div class="form-group">
-                        <label>Username or Email</label>
+                        <label>Kullanıcı adı ya da e-Posta</label>
                         <input type="text" class="form-control" [class.is-invalid]="userNameOrEmail.invalid && (userNameOrEmail.touched || loginForm.submitted)" [(ngModel)]="login.userNameOrEmail" #userNameOrEmail="ngModel" name="userNameOrEmail" required minlength="3">
                         <div class="invalid-feedback">
                             <span *ngIf="userNameOrEmail.errors?.['required']">Username or email is required.</span>
@@ -16,7 +16,7 @@
                         </div>
                     </div>
                     <div class="form-group mt-2 position-relative">
-                        <label>Password</label>
+                        <label>Şifre</label>
                         <input type="password" #password class="form-control" [class.is-invalid]="passwordModel.invalid && (passwordModel.touched || loginForm.submitted)" [(ngModel)]="login.password" #passwordModel="ngModel" name="password" required value="asdfasdf" >
                         <div class="invalid-feedback">
                             <span *ngIf="passwordModel.errors?.['required']">Password is required.</span>
@@ -25,7 +25,7 @@
                         <i class="fa-solid fa-eye-slash eye" *ngIf="password.type === 'text'"  (click)="showOrHidePassword()"></i>
                     </div>
                     <div class="form-group mt-2">
-                        <button type="submit" class="btn btn-dark w-100"> <i class="fa-solid fa-lock me-1"></i> Sign In</button>
+                        <button type="submit" class="btn btn-dark w-100"> <i class="fa-solid fa-lock me-1"></i> Giriş Yap</button>
                     </div>
                 </form>
             </div>
