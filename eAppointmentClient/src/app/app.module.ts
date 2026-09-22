@@ -11,6 +11,7 @@ import { LoginComponent } from './components/login/login.component';
 import { NotFoundComponent } from './components/not-found/not-found.component';
 import { NavbarComponent } from './components/layouts/navbar/navbar.component';
 import { DoctorsComponent } from './components/doctors/doctors.component';
+import { DoctorPipe } from './pipe/doctor.pipe';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import { DoctorsComponent } from './components/doctors/doctors.component';
     LoginComponent,
     NotFoundComponent,
     NavbarComponent,
-    DoctorsComponent
+    DoctorsComponent,
+    DoctorPipe
   ],
   imports: [
     BrowserModule,

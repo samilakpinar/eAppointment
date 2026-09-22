@@ -20,6 +20,8 @@ export class DoctorsComponent implements OnInit {
   createModel : DoctorModel = new DoctorModel();
   updateModel : DoctorModel = new DoctorModel();
 
+  search: string = "";
+
   constructor(
     private http: HttpService, 
     private swal : SwalService

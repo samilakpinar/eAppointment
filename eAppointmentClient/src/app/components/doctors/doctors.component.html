@@ -20,7 +20,7 @@
             </div>
 
             <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 col-12 position-relative">
-                <input type="search" class="form-control" placeholder="Doktor ara...">
+                <input type="search" class="form-control" [(ngModel)]="search" placeholder="Doktor ara...">
                 <i class="fa-solid fa-magnifying-glass search"></i>
             </div>
         </div>        
@@ -36,7 +36,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let doctor of doctors; let i = index">
+                <tr *ngFor="let doctor of doctors | doctor : search; let i = index">
                     <td>{{i + 1}}</td>
                     <td>{{doctor.fullName}}</td>
                     <td>{{doctor.department.name}}</td>
