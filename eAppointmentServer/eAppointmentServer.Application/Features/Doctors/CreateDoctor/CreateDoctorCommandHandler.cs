@@ -19,7 +19,7 @@ namespace eAppointmentServer.Application.Features.Doctors.CreateDoctor
             await doctorRepository.AddAsync(doctor, cancellationToken);
             await unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return "Doctor create is succesful";
+            return "Doktor Kayıt Başarılı";
         }
     }
 }
