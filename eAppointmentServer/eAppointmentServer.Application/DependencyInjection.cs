@@ -9,6 +9,8 @@ namespace eAppointmentServer.Application
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
+            services.AddAutoMapper(cfg => { }, typeof(DependencyInjection).Assembly);
+
             services.AddMediatR(configuration =>
             {
                 configuration.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly);
