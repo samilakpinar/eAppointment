@@ -1,5 +1,6 @@
 ﻿using eAppointmentServer.Application.Services;
 using eAppointmentServer.Domain.Entities;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -7,7 +8,8 @@ using System.Text;
 
 namespace eAppointmentServer.Infrastructure.Services
 {
-    internal sealed class JwtProvider : IJwtProvider //internal -> başka bir katman bu classı kullanmayacak
+    internal sealed class JwtProvider(
+        IConfiguration configuration) : IJwtProvider //internal -> başka bir katman bu classı kullanmayacak
     {
         public string CreateToken(AppUser user)
         {
@@ -21,13 +23,13 @@ namespace eAppointmentServer.Infrastructure.Services
 
             DateTime expires = DateTime.Now.AddDays(1);
 
-            SymmetricSecurityKey securityKey = new(Encoding.UTF8.GetBytes(string.Join("-",Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid())));
+            SymmetricSecurityKey securityKey = new(Encoding.UTF8.GetBytes(configuration.GetSection("Jwt:SecretKey").Value ?? ""));
 
             SigningCredentials signingCredentials = new(securityKey, SecurityAlgorithms.HmacSha512);
 
             JwtSecurityToken securityToken = new(
-                issuer: "Samil Akpinar", //Uygulamanın kim tarafından oluşturuldu.
-                audience: "eAppointment", //Uygulamanın kimin kullanacağını verir
+                issuer: configuration.GetSection("Jwt:Issuer").Value, //Uygulamanın kim tarafından oluşturuldu.
+                audience: configuration.GetSection("Jwt:Audience").Value, //Uygulamanın kimin kullanacağını verir
                 claims: claims,
                 notBefore: DateTime.Now, //Tokenı ne zamandan sonra kullanmaya başlasın değeri verilebiliyor.
                 expires: expires,  //tokenın ne zaman sonlanacağını söylemektedir.

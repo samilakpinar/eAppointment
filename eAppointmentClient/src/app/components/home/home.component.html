@@ -5,7 +5,7 @@
 <div class="mt-2">
     <div class="row">
         <div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-12 mt-1">
-            <label>Department</label>
+            <label>Departman</label>
             <select (change)="getAllDoctor()" name="department" [(ngModel)]="selectedDepartmentValue" class="form-control">
                 <option [value]="0">Seç...</option>
                 <option *ngFor="let department of departments" [value]="department.value">
@@ -15,7 +15,7 @@
         </div>
 
         <div *ngIf="selectedDepartmentValue > 0" class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-12 mt-1">
-            <label>Doctor</label>
+            <label>Doktor</label>
 
             <input *ngIf="doctors.length === 0" class="form-control" value="Bu bölümde doktor bulunmuyor" disabled>
 
