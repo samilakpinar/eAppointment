@@ -31,6 +31,7 @@
                 <tr>
                     <th>#</th>
                     <th>Adı Soyadı</th>
+                    <th>Kimlik Numara</th>
                     <th>Şehir / İlçe</th>
                     <th>Adres</th>
                     <th>#</th>
@@ -40,6 +41,7 @@
                 <tr *ngFor="let patient of patients | patient : search; let i = index">
                     <td>{{i + 1}}</td>
                     <td>{{patient.fullName}}</td>
+                    <td>{{patient.identityNumber}}</td>
                     <td>{{patient.city}} / {{patient.town}}</td>
                     <td>{{patient.fullAddress}}</td>
                     <td>
@@ -75,6 +77,12 @@
             <div class="form-group mt-2">
                 <label>Soyadı</label>
                 <input type="text" [(ngModel)]="createModel.lastName" name="lastName" class="form-control" required minlength="3">
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-group mt-2">
+                <label>Kimlik Numarası</label>
+                <input type="text" [(ngModel)]="createModel.identityNumber" name="identityNumber" class="form-control" required minlength="11" maxlength="11">
                 <div class="invalid-feedback"></div>
             </div>
 
@@ -125,6 +133,12 @@
             <div class="form-group mt-2">
                 <label>Soyadı</label>
                 <input type="text" [(ngModel)]="updateModel.lastName" name="updateLastName" class="form-control" required minlength="3">
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-group mt-2">
+                <label>Kimlik Numarası</label>
+                <input type="text" [(ngModel)]="updateModel.identityNumber" name="updateIdentityNumber" class="form-control" required minlength="11" maxlength="11">
                 <div class="invalid-feedback"></div>
             </div>
 
