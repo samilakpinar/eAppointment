@@ -12,11 +12,11 @@
         <li class="nav-item">
           <a class="nav-link active" routerLink="/patients" aria-current="page" >Hastalar</a>
         </li>     
-        <li class="nav-item">
+        <li class="nav-item" *ngIf="auth.tokenDecode.roles.includes('Admin')">
           <a class="nav-link active" routerLink="/users" aria-current="page" >Kullanıcılar</a>
         </li>      
       </ul>
-      <span class="me-2">Ad Soyad</span>
+      <span class="me-2">{{auth.tokenDecode.name}}</span>
       <button class="btn btn-outline-danger" (click)="signOut()">
         <i class="fa-solid fa-power-off"></i>
       </button>
