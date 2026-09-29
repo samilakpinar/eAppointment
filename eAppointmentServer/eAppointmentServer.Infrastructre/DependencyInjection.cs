@@ -49,6 +49,7 @@ namespace eAppointmentServer.Infrastructre
             services.AddScoped<IAppointmentRepository, AppointmentRepository>();
             services.AddScoped<IDoctorRepository, DoctorRepository>();
             services.AddScoped<IPatientRepository, PatientRepository>();
+            services.AddScoped<IUserRoleRepository, UserRoleRepository>();
             
             services.AddScoped<IJwtProvider, JwtProvider>();    
             return services;

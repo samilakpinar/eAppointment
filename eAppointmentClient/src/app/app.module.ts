@@ -15,6 +15,8 @@ import { DoctorsComponent } from './components/doctors/doctors.component';
 import { DoctorPipe } from './pipe/doctor.pipe';
 import { PatientPipe } from './pipe/patient.pipe';
 import { PatientsComponent } from './components/patients/patients.component';
+import { UserPipe } from './pipe/user.pipe';
+import { UsersComponent } from './components/users/users.component';
 
 @NgModule({
   declarations: [
@@ -27,7 +29,9 @@ import { PatientsComponent } from './components/patients/patients.component';
     DoctorsComponent,
     DoctorPipe,
     PatientPipe,
-    PatientsComponent
+    PatientsComponent,
+    UserPipe,
+    UsersComponent
   ],
   imports: [
     BrowserModule,
